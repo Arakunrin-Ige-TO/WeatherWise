@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWise - Weather Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Animation -->
+        <div class="background-animation">
+            <div class="cloud cloud-1">☁️</div>
+            <div class="cloud cloud-2">⛅</div>
+            <div class="cloud cloud-3">☁️</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <h1>🌤️ WeatherWise</h1>
+                <p class="subtitle">Your personal weather companion</p>
+            </header>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <form id="search-form" class="search-form">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input 
+                            type="text" 
+                            id="city-input" 
+                            class="search-input"
+                            placeholder="Enter city name..."
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="search-btn">
+                            Search
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Quick Access Buttons -->
+                <div class="quick-access">
+                    <button class="location-btn" id="location-btn" title="Use my location">
+                        📍 My Location
+                    </button>
+                    <div class="recent-searches" id="recent-searches">
+                        <!-- Recent searches will be added here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="error-message hidden">
+                <div class="error-icon">⚠️</div>
+                <h3 id="error-title">City Not Found</h3>
+                <p id="error-text">Please check the city name and try again.</p>
+                <button class="retry-btn" id="retry-btn">Try Again</button>
+            </div>
+
+            <!-- Weather Display -->
+            <main id="weather-display" class="weather-display hidden">
+                <!-- Current Weather Card -->
+                <section class="current-weather-card">
+                    <div class="current-weather-main">
+                        <div class="location-info">
+                            <h2 class="city-name" id="city-name">London</h2>
+                            <p class="country-name" id="country-name">United Kingdom</p>
+                            <p class="current-date" id="current-date">Monday, Jan 15, 2024</p>
+                        </div>
+                        <div class="weather-icon-large" id="weather-icon-large">
+                            🌤️
+                        </div>
+                    </div>
+                    
+                    <div class="temperature-display">
+                        <div class="temp-main">
+                            <span class="temp-value" id="temp-value">22</span>
+                            <span class="temp-unit" id="temp-unit">°C</span>
+                        </div>
+                        <div class="temp-toggle">
+                            <button class="unit-btn active" data-unit="celsius" id="celsius-btn">°C</button>
+                            <button class="unit-btn" data-unit="fahrenheit" id="fahrenheit-btn">°F</button>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-description">
+                        <p class="description-text" id="description-text">Partly Cloudy</p>
+                        <p class="feels-like" id="feels-like">Feels like 20°C</p>
+                    </div>
+                </section>
+
+                <!-- Weather Details Grid -->
+                <section class="weather-details">
+                    <div class="detail-card">
+                        <div class="detail-icon">💧</div>
+                        <div class="detail-info">
+                            <span class="detail-value" id="humidity-value">65%</span>
+                            <span class="detail-label">Humidity</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">💨</div>
+                        <div class="detail-info">
+                            <span class="detail-value" id="wind-value">12 km/h</span>
+                            <span class="detail-label">Wind Speed</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌡️</div>
+                        <div class="detail-info">
+                            <span class="detail-value" id="pressure-value">1013 hPa</span>
+                            <span class="detail-label">Pressure</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">👁️</div>
+                        <div class="detail-info">
+                            <span class="detail-value" id="visibility-value">10 km</span>
+                            <span class="detail-label">Visibility</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌅</div>
+                        <div class="detail-info">
+                            <span class="detail-value" id="sunrise-value">6:30 AM</span>
+                            <span class="detail-label">Sunrise</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <div class="detail-icon">🌇</div>
+                        <div class="detail-info">
+                            <span class="detail-value" id="sunset-value">7:45 PM</span>
+                            <span class="detail-label">Sunset</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5-Day Forecast -->
+                <section class="forecast-section">
+                    <h3 class="section-title">📅 5-Day Forecast</h3>
+                    <div class="forecast-container" id="forecast-container">
+                        <!-- Forecast cards will be inserted here -->
+                    </div>
+                </section>
+
+                <!-- Hourly Forecast -->
+                <section class="hourly-section">
+                    <h3 class="section-title">🕐 Hourly Forecast (Next 24 Hours)</h3>
+                    <div class="hourly-container" id="hourly-container">
+                        <!-- Hourly cards will be inserted here -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a></p>
+                <p class="last-updated" id="last-updated"></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/apiService.js"></script>
+    <script src="js/uiController.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
